@@ -11,16 +11,25 @@ def convert_currency(base):
     try:
         response = requests.get(url)
         data = response.json()
+        print(data)
         return data
     except Exception as e:
         print(e)
         return None
-
-data = convert_currency("CAD")
-
-for ticker, value in data.items():
-    print(f"{ticker}:{value}")
-
-print(data)
-
+    
+while True:
+    base = input("Enter the base currency (q for quit):").upper()
+    if base=="Q":
+        break
+    
+    data = convert_currency(base)
+    if not data:
+        continue 
+    if base in data:
+        del data[base]
+    else:
+        print(f"Base currency {base} not found in response.")
+    for ticker, value in data.items():
+        print(f"{ticker}:{value}")
+ 
 
