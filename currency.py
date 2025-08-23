@@ -11,10 +11,9 @@ def convert_currency(base):
     try:
         response = requests.get(url)
         data = response.json()
-        print(data)
         return data
     except Exception as e:
-        print(e)
+        print("Invalid Currency")
         return None
     
 while True:
@@ -23,6 +22,7 @@ while True:
         break
     
     data = convert_currency(base)
+    print(data)
     if not data:
         continue 
     if base in data:
